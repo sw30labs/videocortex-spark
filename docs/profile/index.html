@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>videocortex-spark — repository profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5c6578;--accent:#eb6c36;--accent-ink:#b84312;--link:#2e5aa8;--rule:rgba(45,49,66,.10)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;background:var(--paper)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:6px 10px;z-index:2}
+.skip:focus{left:8px}
+.banner{background:var(--ink);color:var(--paper);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 28px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.page{max-width:1096px;margin:0 auto;padding:36px 28px 80px;width:100%}
+.titleblock{padding:28px 0 22px;border-bottom:1px solid var(--rule)}
+.eyebrow,.fig-eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;margin:4px 0 14px}
+h3{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:14px;margin:22px 0 8px}
+p{margin:0 0 10px;color:var(--ink)}
+.subtitle{color:var(--muted);font-size:14px;max-width:680px;overflow-wrap:anywhere}
+.toc{margin:22px 0 0;padding:14px 0 0}
+.toc ol{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}
+.toc li{margin:0 0 4px;break-inside:avoid}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.control-page{margin:30px 0 6px;padding:22px 24px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.control-page h2{margin:0 0 8px;font-size:15px}
+.control{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.control th{text-align:left;font-weight:500;color:var(--soft);font-size:11px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px 6px 0;vertical-align:top;width:190px}
+.control td{padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.control tr:last-child td{border-bottom:0}
+.view{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule)}
+.view-head{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.view-letter{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;color:var(--soft);min-width:24px}
+.view-head .fig-eyebrow{margin-bottom:4px}
+.view-head h2{margin:2px 0 0}
+.auth .view-head{margin-bottom:14px}
+.summary{}
+figure{margin:0 0 44px;padding:0}
+.auth figure,.appendix figure{margin-top:26px}
+.view > figure:last-child{margin-bottom:0}
+figcaption{margin-top:12px;max-width:720px}
+figcaption p{color:var(--muted);font-size:13px;margin-bottom:6px}
+.fig-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+svg.fig{width:100%;min-width:1040px;height:auto;display:block;background:var(--paper);margin-top:14px}
+.fig-hint{display:none;margin:8px 0 0;color:var(--soft);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.lg-item{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+text{font-family:Geist,system-ui,sans-serif}
+text.eyebrow{font-family:"Geist Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.12em}
+text.name{font-size:12px;font-weight:600}
+text.sub{font-size:9px}
+text.key,text.mode{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px}
+text.label{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+table.grid-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+table.grid-table caption{caption-side:top;text-align:left;font-weight:600;font-size:13px;margin:0 0 8px;color:var(--ink)}
+table.grid-table th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);padding:6px 12px 6px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+ul{margin:6px 0 14px;padding-left:18px}
+li{margin-bottom:5px}
+.ph{background:rgba(235,108,54,.12);color:var(--accent-ink);border-bottom:1px dashed var(--accent);padding:0 2px;border-radius:2px}
+.aside{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:15px;color:var(--muted);margin:40px 0;padding:0 0 0 18px;border-left:2px solid var(--accent)}
+.appendix{margin-top:0;padding-top:0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+footer a{color:var(--link)}
+@media screen and (max-width:720px){
+html,body{overflow-x:hidden}
+.banner{padding:8px 16px;font-size:10px;letter-spacing:.08em;gap:6px}
+.page,main,section,figure,.view{padding-left:0;max-width:100%;min-width:0}
+.page{padding:20px 16px 56px}
+.titleblock{padding:20px 0 16px}
+.toc ol{columns:1}
+.control-page{padding:16px}
+.control,.control tbody,.control tr,.control th,.control td{display:block;width:100%}
+.control th{padding:8px 0 0;letter-spacing:.06em}
+.control td{padding:2px 0 8px}
+.view{margin-top:36px}
+.fig-scroll,.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.fig-hint{display:block}
+table.grid-table{min-width:0;width:100%;margin-top:8px}
+table.grid-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+table.grid-table,table.grid-table tbody,table.grid-table tr,table.grid-table td{display:block;width:100%}
+table.grid-table tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:2px 0 8px;border-bottom:0;overflow-wrap:anywhere}
+table.grid-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 2px}
+table.grid-table tr:last-child{border-bottom:0}
+figcaption,figcaption p{max-width:100%}
+}
+@media print{
+.skip,.toc,.fig-hint{display:none}
+.banner,.control-page,svg.fig,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner{letter-spacing:.06em;font-size:10px;gap:12px;padding:6px 0}
+.page{max-width:none;padding:0}
+.titleblock{padding:12px 0 10px}
+.control-page{break-after:page;margin:14px 0 0;padding:12px 14px}
+.control th,.control td{padding:3px 0}
+.control-page h3{margin:10px 0 4px}
+.control-page ul{margin:4px 0 0}
+.view{break-before:page}
+.view:first-of-type{break-before:auto}
+h2,h3{break-after:avoid}
+figure,table,.table-wrap{break-inside:avoid}
+.fig-scroll{overflow:visible}
+svg.fig{min-width:0;width:100%;max-width:100%}
+}
+@page{size:A4;margin:12mm}
+
+</style>
+</head>
+<body><a class="skip" href="#sec-A">Skip to summary</a>
+<div class="banner"><span>Public — open-source repository · v0.1 · Draft</span><span>videocortex-spark — repository profile</span>
+</div>
+<main class="page">
+<header class="titleblock">
+<div class="eyebrow">videocortex-spark — repository profile
+</div>
+<h1>How videocortex-spark works
+</h1>
+<p class="subtitle">Workflow, tech stack, authentication, data flows, records, and the PyTorch/Nilearn DGX Spark port.
+</p>
+<nav class="toc" aria-label="Contents">
+<div class="eyebrow">Contents
+</div>
+<ol><li><a href="#sec-A">A · At a glance</a></li><li><a href="#sec-B">B · Workflow</a></li><li><a href="#sec-C">C · Tech stack</a></li><li><a href="#sec-D">D · Authentication</a></li><li><a href="#sec-E">E · Data flow (DFD level 0)</a></li><li><a href="#sec-F">F · Records (ERD level 0)</a></li><li><a href="#sec-G">G · Framework</a></li>
+</ol>
+</nav>
+</header>
+<section class="control-page" id="document-control">
+<h2>Document control
+</h2>
+<div class="table-wrap">
+<table class="control">
+<tbody>
+<tr><th scope="row">Document title</th><td>videocortex-spark — repository profile</td>
+</tr>
+<tr><th scope="row">Document ID</th><td>RP-VIDEOCORTEX-SPARK-20261227</td>
+</tr>
+<tr><th scope="row">Version and status</th><td>0.1 · Draft</td>
+</tr>
+<tr><th scope="row">Classification</th><td>Public — open-source repository</td>
+</tr>
+<tr><th scope="row">Prepared by</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Owner</th><td><span class="ph">[Add repository owner]</span></td>
+</tr>
+<tr><th scope="row">Reviewers</th><td><span class="ph">[Add reviewers]</span></td>
+</tr>
+<tr><th scope="row">Approver</th><td><span class="ph">[Add approver]</span></td>
+</tr>
+<tr><th scope="row">Distribution</th><td>Public repository readers</td>
+</tr>
+<tr><th scope="row">Source repository</th><td>sw30labs/videocortex-spark (GitHub)</td>
+</tr>
+<tr><th scope="row">Ref</th><td>master</td>
+</tr>
+<tr><th scope="row">Commit</th><td>8214113aeb9022374870b6c5046905878209cbd6</td>
+</tr>
+<tr><th scope="row">Snapshot date</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated on</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated with</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Next review</th><td>When the model pipeline, container base, or web UI changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>History
+</h3>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Author</th><th scope="col">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Version">0.1</td><td data-label="Date">2026-12-27</td><td data-label="Author">profile-repo skill 1.1.0</td><td data-label="Change">Initial repository profile from master snapshot 8214113.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Built from repository contents only.</strong> Status reflects the 2026-12-27 snapshot.</li>
+</ul>
+</section>
+<section class="view summary" id="sec-A">
+<div class="view-head"><span class="view-letter" aria-hidden="true">A</span>
+<div>
+<div class="fig-eyebrow">A · At a glance
+</div>
+<h2>A DGX Spark port for predicting and visualizing cortical fMRI brain responses to video
+</h2>
+</div>
+</div>
+<p>videocortex-spark adapts VideoCortex for NVIDIA DGX Spark (Blackwell/ARM64 via `nvcr.io/nvidia/pytorch:25.12-py3`) and local Python 3.12 environments. It provides the `videocortex-spark` CLI and a local web server (`videocortex_spark.web.server`) to fetch model weights from Hugging Face Hub, run video-to-cortex encoding, render brain surface overlays with Nilearn/Nibabel/Matplotlib, and export results.
+</p>
+<p>As of 2026-12-27, the repository is MIT-licensed with 36 Python files, 182 unit tests across 12 test files, a Dockerfile, and ADRs in docs/adr/.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Repository evidence (2026-12-27)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Primary purpose</td><td data-label="Repository evidence (2026-12-27)">Predict and visualize cortical fMRI responses to video on DGX Spark</td>
+</tr>
+<tr><td data-label="Dimension">Runtime status</td><td data-label="Repository evidence (2026-12-27)">Running locally / in container (CLI + web UI + Dockerfile)</td>
+</tr>
+<tr><td data-label="Dimension">Container base</td><td data-label="Repository evidence (2026-12-27)">nvcr.io/nvidia/pytorch:25.12-py3 (Dockerfile:17)</td>
+</tr>
+<tr><td data-label="Dimension">License &amp; tests</td><td data-label="Repository evidence (2026-12-27)">MIT License; 182 test functions across 12 files under tests/</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Neuroimaging stack.</strong> Uses nilearn, nibabel, scipy, numpy, matplotlib, and pillow for brain overlays.</li><li><strong>Doctor &amp; device checks.</strong> Includes device detection and environment doctor diagnostics (test_device.py, test_doctor.py).</li>
+</ul>
+</section>
+<section class="view" id="sec-B">
+<figure id="videocortex-spark-fig-workflow">
+<div class="view-head"><span class="view-letter" aria-hidden="true">B</span>
+<div>
+<div class="fig-eyebrow">B · Workflow
+</div>
+<h2>From input video and Hugging Face weights through GPU encoding to cortical overlays
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 416" role="img" aria-labelledby="videocortex-spark-fig-workflow-t" xmlns="http://www.w3.org/2000/svg">
+<title id="videocortex-spark-fig-workflow-t">videocortex-spark inference and visualization workflow</title>
+
+<desc>Four-step pipeline from video and HF weights through GPU encoding, overlay rendering, and web/CLI export.</desc>
+
+<defs>
+<marker id="videocortex-spark-fig-workflow-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="videocortex-spark-fig-workflow-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M140,104 L140,112 Q140,120 148,120 L304,120" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="hf->enc"/>
+<path d="M140,168 L140,160 Q140,152 148,152 L304,152" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="vid->enc"/>
+<path d="M472,120 L628,120 Q636,120 636,112 L636,104" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="enc->map"/>
+<path d="M736,64 L832,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="map->render"/>
+<path d="M916,104 L916,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="render->out"/>
+<path d="M916,248 L916,312" fill="none" stroke="#eb6c36" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-workflow-arrow-accent)" stroke-linejoin="round" stroke-linecap="round" data-edge="out->user"/>
+<rect x="40" y="24" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">MODEL HUB</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">Hugging Face Hub</text>
+
+<text x="50" y="75" class="sub" fill="#4f5d75">Pretrained weights</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">Cached locally</text>
+
+<rect x="40" y="168" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">INPUT MEDIA</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">Video frames</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">User stimulus clip</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">Patch extraction</text>
+
+<rect x="304" y="24" width="168" height="224" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="314" y="122" class="eyebrow" fill="#5c6578">1 · ENCODE</text>
+
+<text x="314" y="133" class="name" fill="#2d3142">PyTorch encoder</text>
+
+<text x="314" y="147" class="sub" fill="#4f5d75">DGX Spark GPU</text>
+
+<text x="314" y="158.5" class="sub" fill="#4f5d75">Device &amp; patches</text>
+
+<rect x="568" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="578" y="50" class="eyebrow" fill="#5c6578">2 · PROJECT</text>
+
+<text x="578" y="61" class="name" fill="#2d3142">Cortical mapping</text>
+
+<text x="578" y="75" class="sub" fill="#4f5d75">nilearn + nibabel</text>
+
+<text x="578" y="86.5" class="sub" fill="#4f5d75">scipy + numpy</text>
+
+<rect x="832" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="842" y="50" class="eyebrow" fill="#5c6578">3 · RENDER</text>
+
+<text x="842" y="61" class="name" fill="#2d3142">Overlay &amp; export</text>
+
+<text x="842" y="75" class="sub" fill="#4f5d75">matplotlib + pillow</text>
+
+<text x="842" y="86.5" class="sub" fill="#4f5d75">Event stream</text>
+
+<rect x="832" y="168" width="168" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="842" y="194" class="eyebrow" fill="#5c6578">4 · OUTPUT</text>
+
+<text x="842" y="205" class="name" fill="#2d3142">Web UI &amp; files</text>
+
+<text x="842" y="219" class="sub" fill="#4f5d75">Local HTML viewer</text>
+
+<text x="842" y="230.5" class="sub" fill="#4f5d75">Exported overlays</text>
+
+<rect x="832" y="312" width="168" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="842" y="338" class="eyebrow" fill="#5c6578">RESEARCHER</text>
+
+<text x="842" y="349" class="name" fill="#2d3142">Operator</text>
+
+<text x="842" y="363" class="sub" fill="#4f5d75">Inspects cortical</text>
+
+<text x="842" y="374.5" class="sub" fill="#4f5d75">activation maps</text>
+
+<rect x="196" y="124" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="220.04" y="134" class="label" fill="#2e5aa8" text-anchor="middle">WEIGHTS</text>
+
+<rect x="216" y="156" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="237.32" y="166" class="label" fill="#2e5aa8" text-anchor="middle">FRAMES</text>
+
+<rect x="520" y="124" width="69.84" height="14" fill="#f5f5f5"/>
+<text x="554.92" y="134" class="label" fill="#4f5d75" text-anchor="middle">ACTIVATIONS</text>
+
+<rect x="756" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="782.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">SURFACES</text>
+
+<rect x="920" y="128" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="946.76" y="138" class="label" fill="#4f5d75" text-anchor="middle">OVERLAYS</text>
+
+<rect x="920" y="272" width="37.2" height="14" fill="#f5f5f5"/>
+<text x="938.6" y="282" class="label" fill="#eb6c36" text-anchor="middle">VIEWS</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:#ffffff;border:1px solid #2d3142"></span>Step</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#eb6c36" stroke-width="1.25"/></svg>
+Key flow</span>
+</div>
+<figcaption>
+<p>Runs natively on Python 3.12 or inside the nvcr.io/nvidia/pytorch:25.12-py3 container on DGX Spark.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-C">
+<figure id="videocortex-spark-fig-stack">
+<div class="view-head"><span class="view-letter" aria-hidden="true">C</span>
+<div>
+<div class="fig-eyebrow">C · Tech stack
+</div>
+<h2>Python 3.12, NVIDIA PyTorch 25.12 container, Nilearn/Nibabel neuroimaging, and local web UI
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 340" role="img" aria-labelledby="videocortex-spark-fig-stack-t" xmlns="http://www.w3.org/2000/svg">
+<title id="videocortex-spark-fig-stack-t">videocortex-spark technology stack</title>
+
+<desc>Layered stack from web UI and CLI through neuroimaging libraries to PyTorch container.</desc>
+
+<rect x="24" y="20" width="992" height="92" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="40" y="46" class="name" fill="#2d3142">CLI &amp; web UI</text>
+
+<text x="40" y="62" class="sub" fill="#4f5d75">Operator interface and static viewer</text>
+
+<rect x="40" y="72" width="169" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="86" class="key" fill="#2d3142">videocortex-spark 
+<tspan fill="#5c6578">CLI</tspan></text>
+
+<text x="48" y="97" class="sub" fill="#4f5d75">Main runner &amp; doctor</text>
+
+<rect x="219" y="72" width="162" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="227" y="86" class="key" fill="#2d3142">web/server.py 
+<tspan fill="#5c6578">Python</tspan></text>
+
+<text x="227" y="97" class="sub" fill="#4f5d75">Local HTTP UI server</text>
+
+<rect x="24" y="124" width="992" height="92" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="40" y="150" class="name" fill="#2d3142">Neuroimaging &amp; viz</text>
+
+<text x="40" y="166" class="sub" fill="#4f5d75">Brain mapping and overlay rendering</text>
+
+<rect x="40" y="176" width="145" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="190" class="key" fill="#2d3142">nilearn 
+<tspan fill="#5c6578">&gt;=0.11</tspan></text>
+
+<text x="48" y="201" class="sub" fill="#4f5d75">Cortical plotting &amp; atlases</text>
+
+<rect x="195" y="176" width="117" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="203" y="190" class="key" fill="#2d3142">nibabel 
+<tspan fill="#5c6578">&gt;=5.1</tspan></text>
+
+<text x="203" y="201" class="sub" fill="#4f5d75">Neuroimaging file I/O</text>
+
+<rect x="322" y="176" width="133" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="330" y="190" class="key" fill="#2d3142">matplotlib 
+<tspan fill="#5c6578">&gt;=3.8</tspan></text>
+
+<text x="330" y="201" class="sub" fill="#4f5d75">Figure rendering</text>
+
+<rect x="465" y="176" width="98" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="473" y="190" class="key" fill="#2d3142">pillow 
+<tspan fill="#5c6578">&gt;=10</tspan></text>
+
+<text x="473" y="201" class="sub" fill="#4f5d75">Image composition</text>
+
+<rect x="24" y="228" width="992" height="92" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="40" y="254" class="name" fill="#2d3142">Compute &amp; weights</text>
+
+<text x="40" y="270" class="sub" fill="#4f5d75">Numeric core, hub, and GPU container</text>
+
+<rect x="40" y="280" width="155" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="294" class="key" fill="#2d3142">numpy / scipy 
+<tspan fill="#5c6578">&gt;=2.1</tspan></text>
+
+<text x="48" y="305" class="sub" fill="#4f5d75">Array &amp; signal math</text>
+
+<rect x="205" y="280" width="176" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="213" y="294" class="key" fill="#2d3142">huggingface_hub 
+<tspan fill="#5c6578">&gt;=0.30</tspan></text>
+
+<text x="213" y="305" class="sub" fill="#4f5d75">Weight downloads</text>
+
+<rect x="391" y="280" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="399" y="294" class="key" fill="#2d3142">PyTorch 
+<tspan fill="#5c6578">25.12-py3</tspan></text>
+
+<text x="399" y="305" class="sub" fill="#4f5d75">NVIDIA DGX Spark CUDA base</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<figcaption>
+<p>Version constraints come directly from pyproject.toml, .python-version, and Dockerfile as of 2026-12-27.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view auth" id="sec-D">
+<div class="view-head"><span class="view-letter" aria-hidden="true">D</span>
+<div>
+<div class="fig-eyebrow">D · Authentication
+</div>
+<h2>Local single-user CLI and web UI; optional Hugging Face token for gated model downloads
+</h2>
+</div>
+</div>
+<p>The web interface and CLI run locally with no user sign-in. Outbound network access is limited to downloading model weights from Hugging Face Hub.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Used by</th><th scope="col">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Method">None (local host)</td><td data-label="Used by">CLI &amp; web server</td><td data-label="How it works">Researcher runs commands and views the local HTML interface directly.</td>
+</tr>
+<tr><td data-label="Method">Optional HF token (env)</td><td data-label="Used by">huggingface_hub</td><td data-label="How it works">Standard environment token used only if fetching gated Hugging Face artifacts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>What is enforced.</strong> No credentials are stored in the repository; runs offline once weights are cached.</li><li><strong>What is missing.</strong> No authentication on the local web server if exposed on a shared network.</li>
+</ul>
+</section>
+<section class="view" id="sec-E">
+<figure id="videocortex-spark-fig-dfd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">E</span>
+<div>
+<div class="fig-eyebrow">E · Data flow (DFD level 0)
+</div>
+<h2>Context diagram: researcher, video files, and Hugging Face Hub around videocortex-spark
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="videocortex-spark-fig-dfd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="videocortex-spark-fig-dfd-t">videocortex-spark level 0 data flow diagram</title>
+
+<desc>System boundary with Hugging Face Hub, local video inputs, and researcher.</desc>
+
+<defs>
+<marker id="videocortex-spark-fig-dfd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="videocortex-spark-fig-dfd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M248,208 L416,208" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#videocortex-spark-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="hf->sys"/>
+<path d="M624,208 L792,208" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#videocortex-spark-fig-dfd-arrowstart-muted)" marker-end="url(#videocortex-spark-fig-dfd-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="sys->user"/>
+<rect x="40" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">EXTERNAL</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">Hugging Face Hub</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">Pretrained encoder</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">model weights</text>
+
+<rect x="416" y="168" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="194" class="eyebrow" fill="#5c6578">PROCESS 0</text>
+
+<text x="426" y="205" class="name" fill="#2d3142">videocortex-spark</text>
+
+<text x="426" y="219" class="sub" fill="#4f5d75">CLI + web server</text>
+
+<text x="426" y="230.5" class="sub" fill="#4f5d75">PyTorch + Nilearn</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">USER</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">Researcher</text>
+
+<text x="802" y="219" class="sub" fill="#4f5d75">Supplies video &amp;</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">views brain maps</text>
+
+<rect x="308" y="192" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="332.04" y="202" class="label" fill="#2e5aa8" text-anchor="middle">WEIGHTS</text>
+
+<rect x="680" y="192" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="709.48" y="202" class="label" fill="#4f5d75" text-anchor="middle">MAPS / UI</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span>
+</div>
+<figcaption>
+<p>After initial model download, inference and overlay generation run locally on GPU or CPU.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-F">
+<figure id="videocortex-spark-fig-erd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">F</span>
+<div>
+<div class="fig-eyebrow">F · Records (ERD level 0)
+</div>
+<h2>Core artifacts linking video inputs, run configs, cortical predictions, and exported overlays
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="videocortex-spark-fig-erd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="videocortex-spark-fig-erd-t">videocortex-spark level 0 entity-relationship diagram</title>
+
+<desc>Crow&#x27;s-foot ERD of VideoInput, RunConfig, CorticalPrediction, and OverlayExport.</desc>
+
+<defs>
+<marker id="videocortex-spark-fig-erd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="videocortex-spark-fig-erd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-end-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-end-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="5" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-end-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,6 L16,0 M4,6 L16,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-end-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M2,6 L10,0 M2,6 L10,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-end-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="4" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,6 L4,0 M12,6 L4,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-start-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-start-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="11" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-start-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,6 L0,0 M12,6 L0,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-start-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,6 L6,0 M14,6 L6,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="videocortex-spark-fig-erd-erd-start-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="12" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M4,6 L12,0 M4,6 L12,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+</defs>
+
+<path d="M248,64 L416,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#videocortex-spark-fig-erd-erd-start-one)" marker-end="url(#videocortex-spark-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="vid->run"/>
+<path d="M624,64 L792,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#videocortex-spark-fig-erd-erd-start-one)" marker-end="url(#videocortex-spark-fig-erd-erd-end-one)" stroke-linejoin="round" stroke-linecap="round" data-edge="run->pred"/>
+<path d="M896,104 L896,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#videocortex-spark-fig-erd-erd-start-one)" marker-end="url(#videocortex-spark-fig-erd-erd-end-one_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="pred->exp"/>
+<rect x="40" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">ARTIFACT</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">VideoInput</text>
+
+<text x="50" y="75" class="key" fill="#2d3142">path, fps, frames</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">Stimulus video clip</text>
+
+<rect x="416" y="24" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="50" class="eyebrow" fill="#5c6578">RECORD</text>
+
+<text x="426" y="61" class="name" fill="#2d3142">EncodingRun</text>
+
+<text x="426" y="75" class="key" fill="#2d3142">device, model, events</text>
+
+<text x="426" y="86.5" class="sub" fill="#4f5d75">Execution &amp; config</text>
+
+<rect x="792" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="50" class="eyebrow" fill="#5c6578">ARTIFACT</text>
+
+<text x="802" y="61" class="name" fill="#2d3142">CorticalMap</text>
+
+<text x="802" y="75" class="key" fill="#2d3142">vertices, scores</text>
+
+<text x="802" y="86.5" class="sub" fill="#4f5d75">Predicted fMRI array</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">ARTIFACT</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">OverlayExport</text>
+
+<text x="802" y="219" class="key" fill="#2d3142">format, png, meta</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">Rendered brain visual</text>
+
+<rect x="312" y="48" width="37.2" height="14" fill="#f5f5f5"/>
+<text x="330.6" y="58" class="label" fill="#4f5d75" text-anchor="middle">FEEDS</text>
+
+<rect x="680" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="706.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">PRODUCES</text>
+
+<rect x="900" y="128" width="69.84" height="14" fill="#f5f5f5"/>
+<text x="934.92" y="138" class="label" fill="#4f5d75" text-anchor="middle">RENDERED AS</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<line x1="0" y1="6" x2="12" y2="6" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M16,6 L28,1 M16,6 L28,11" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Crow's foot: one / many</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<circle cx="6" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Circle: optional</span>
+</div>
+<figcaption>
+<p>Conceptual artifact model derived from src/videocortex_spark/ and tests/.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view appendix" id="sec-G">
+<div class="view-head"><span class="view-letter" aria-hidden="true">G</span>
+<div>
+<div class="fig-eyebrow">G · Framework
+</div>
+<h2>PyTorch GPU inference paired with Nilearn/Nibabel neuroimaging visualization
+</h2>
+</div>
+</div>
+<p>The project wraps PyTorch inside NVIDIA&#x27;s 25.12-py3 container for DGX Spark compatibility and uses Nilearn (&gt;=0.11) and Nibabel (&gt;=5.1) for cortical surface projection. Version currency was not checked online during this snapshot.
+</p>
+</section>
+<footer>
+<p><strong>Sources.</strong> sw30labs/videocortex-spark commit 8214113 (2026-12-27): pyproject.toml, Dockerfile, docs/SPARK.md, src/videocortex_spark/.
+</p>
+<p><a href="https://github.com/sw30labs/videocortex-spark">Repository on GitHub</a> · <a href="https://nilearn.github.io/">Nilearn documentation</a>
+</p>
+<p>2026-12-27
+</p>
+</footer>
+</main>
+</body>
+</html>
