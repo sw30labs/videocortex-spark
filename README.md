@@ -321,3 +321,7 @@ language for in-silico neuroscience*, 2026.
 
 NVIDIA DGX Spark porting guide:
 https://docs.nvidia.com/dgx/dgx-spark-porting-guide/
+
+## Repository profile
+
+- [View the repository profile](https://sw30labs.github.io/videocortex-spark/profile/)
