@@ -15,11 +15,11 @@ keywords = ["fmri", "brain-encoding", "neuroscience", "tribe", "fsaverage5", "dg
 # Deliberately light. The renderer only needs the neuroimaging stack, so
 # `videocortex-spark draw` works on a machine that has never seen torch.
 dependencies = [
-  "numpy==2.6.0",
+  "numpy==2.4.6",
   "nilearn==0.14.1",
   "nibabel==5.5.0",
   "matplotlib==3.11.2",
-  "scipy==1.18.1",
+  "scipy==1.17.1",
   "pillow==13.0.0",
   "huggingface_hub==2.8.0",
 ]
